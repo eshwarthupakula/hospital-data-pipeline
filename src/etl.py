@@ -1,6 +1,7 @@
+import os
 import pandas as pd
 from sqlalchemy import create_engine
-engine = create_engine("postgresql+psycopg2://postgres:postgres@localhost:5432/hospital_db")
+engine = create_engine(f"postgresql+psycopg2://postgres:{os.environ['DB_PASSWORD']}@localhost:5432/hospital_db")
 files = ["branches","doctors","patients","appointments","billing","lab_reports","prescriptions","surgeries"]
 for name in files:
    df = pd.read_csv(f"data/{name}.csv")
